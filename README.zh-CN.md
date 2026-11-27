@@ -6,10 +6,9 @@
 
 ## Skills 目录
 
-| Skill | 语言 | 路径 | 说明 |
-| :--- | :--- | :--- | :--- |
-| `refactor-code` | 简体中文 | [`skills/refactor-code/SKILL.md`](./skills/refactor-code/SKILL.md) | 整理和重构现有代码，在保持预期行为的前提下，系统性提升稳定可靠性、高内聚低耦合、可扩展性、结构清晰度、可维护性、性能和交互流畅度。 |
-| `refactor-code-en` | English | [`skills/refactor-code-en/SKILL.md`](./skills/refactor-code-en/SKILL.md) | Refactor and clean up existing code while preserving expected behavior, systematically improving reliability, cohesion/coupling, extensibility, clarity, maintainability, performance, and UX smoothness. |
+| Skill | 文件 | 说明 |
+| :--- | :--- | :--- |
+| `refactor-code` | [`SKILL.md`](./skills/refactor-code/SKILL.md)（英文默认）· [`SKILL.zh-CN.md`](./skills/refactor-code/SKILL.zh-CN.md)（简体中文） | 整理和重构现有代码，在保持预期行为的前提下，系统性提升稳定可靠性、高内聚低耦合、可扩展性、结构清晰度、可维护性、性能和交互流畅度。 |
 
 ## 安装方式
 
@@ -21,12 +20,14 @@ npx skills add ClapClip/agent-skills
 
 ### 手动安装
 
-克隆本仓库后，将对应 skill 目录（`refactor-code` 或 `refactor-code-en`）复制到你所使用的工具的 skills 目录中：
+克隆本仓库后，将 `skills/refactor-code/` 目录复制到你所使用的工具的 skills 目录中：
 
-- **Codex**（全局）：`~/.codex/skills/<skill-name>/`
-- **Antigravity**（全局）：`~/.gemini/config/skills/<skill-name>/`
-- **Antigravity**（项目级）：`<your-repo>/.agents/skills/<skill-name>/`
-- **Claude Code**（全局）：`~/.claude/skills/<skill-name>/`
+- **Codex**（全局）：`~/.codex/skills/refactor-code/`
+- **Antigravity**（全局）：`~/.gemini/config/skills/refactor-code/`
+- **Antigravity**（项目级）：`<your-repo>/.agents/skills/refactor-code/`
+- **Claude Code**（全局）：`~/.claude/skills/refactor-code/`
+
+> **提示**：默认 `SKILL.md` 为英文版；如更习惯中文指令，可将同目录下的 `SKILL.zh-CN.md` 重命名覆盖 `SKILL.md`。
 
 ## 出处与关于 ClapClip
 
