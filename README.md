@@ -6,10 +6,9 @@ Open-source Agent Skills collection maintained by [ClapClip AI](https://www.clap
 
 ## Available Skills
 
-| Skill | Language | Path | Description |
-| :--- | :--- | :--- | :--- |
-| `refactor-code-en` | English | [`skills/refactor-code-en/SKILL.md`](./skills/refactor-code-en/SKILL.md) | Refactor and clean up existing code while preserving expected behavior, systematically improving reliability, cohesion/coupling, extensibility, clarity, maintainability, performance, and UX smoothness. |
-| `refactor-code` | 简体中文 | [`skills/refactor-code/SKILL.md`](./skills/refactor-code/SKILL.md) | 整理和重构现有代码，在保持预期行为的前提下，系统性提升稳定可靠性、高内聚低耦合、可扩展性、结构清晰度、可维护性、性能和交互流畅度。 |
+| Skill | Files | Description |
+| :--- | :--- | :--- |
+| `refactor-code` | [`SKILL.md`](./skills/refactor-code/SKILL.md) (English, default) · [`SKILL.zh-CN.md`](./skills/refactor-code/SKILL.zh-CN.md) (简体中文) | Refactor and clean up existing code while preserving expected behavior, systematically improving reliability, cohesion/coupling, extensibility, clarity, maintainability, performance, and UX smoothness. |
 
 ## Installation
 
@@ -21,12 +20,14 @@ npx skills add ClapClip/agent-skills
 
 ### Manual Installation
 
-Clone this repository and copy the desired skill directory (`refactor-code-en` or `refactor-code`) into your agent's skills directory:
+Clone this repository and copy `skills/refactor-code/` into your agent's skills directory:
 
-- **Codex** (Global): `~/.codex/skills/<skill-name>/`
-- **Antigravity** (Global): `~/.gemini/config/skills/<skill-name>/`
-- **Antigravity** (Workspace): `<your-repo>/.agents/skills/<skill-name>/`
-- **Claude Code** (Global): `~/.claude/skills/<skill-name>/`
+- **Codex** (Global): `~/.codex/skills/refactor-code/`
+- **Antigravity** (Global): `~/.gemini/config/skills/refactor-code/`
+- **Antigravity** (Workspace): `<your-repo>/.agents/skills/refactor-code/`
+- **Claude Code** (Global): `~/.claude/skills/refactor-code/`
+
+> **Tip**: `SKILL.md` is in English by default. If you prefer Chinese prompts, replace `SKILL.md` with `SKILL.zh-CN.md`.
 
 ## Attribution & About ClapClip
 
