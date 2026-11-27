@@ -1,63 +1,63 @@
 ---
 name: refactor-code
-description: 整理和重构现有代码，在保持预期行为的前提下，提升稳定可靠性、高内聚低耦合、可扩展性、结构清晰度、可维护性、性能和交互流畅度。用于用户要求整理代码、改善代码质量、降低复杂度或重构指定模块时；不因普通功能开发自动扩展为全项目重构。
+description: Refactor and clean up existing code while preserving expected behavior, improving reliability, high cohesion and low coupling, extensibility, structural clarity, maintainability, performance, and interaction smoothness. Use when the user asks to clean up code, improve code quality, reduce complexity, or refactor a specific module; do not automatically expand normal feature work into a full-project rewrite.
 ---
 
-# 代码整理与质量提升
+# Code Refactoring & Quality Improvement
 
-把“稳定可靠、高内聚、低耦合、可扩展、结构简单清晰、可维护、性能良好、体验流畅”落实为有证据、可验证的改进。默认直接完成授权范围内的代码修改；用户只要求审查或方案时，仅输出发现和建议。
+Turn "reliable, high-cohesion, low-coupling, extensible, structurally clear, maintainable, performant, and smooth" into evidence-backed, verifiable improvements. By default, directly implement code changes within the authorized scope; when the user asks only for a review or plan, output findings and recommendations without modifying code.
 
-## 确定范围与基线
+## Scope & Baseline
 
-- 先阅读项目约定、相关入口、调用链、依赖关系和已有验证方式，检查工作区现有改动，保留用户的未提交工作。
-- 围绕用户指定的模块或问题开展整理。范围宽泛时，先识别关键路径和高影响问题，选择边界清晰的改动，不自动重写整个项目。
-- 明确需要保持的行为：公开接口、数据格式、错误语义、持久化结果和关键交互。重构默认保持这些契约；修复缺陷时说明预期行为变化。
-- 根据实际证据确定优先级：错误结果、数据风险和崩溃优先，其次是关键路径卡顿与维护障碍，最后是局部表达和排版。不预设项目一定存在这些问题。
+- Read project conventions, relevant entry points, call chains, dependencies, and existing verification methods first. Inspect current workspace changes and preserve the user's uncommitted work.
+- Focus on the module or problem specified by the user. When the scope is broad, identify critical paths and high-impact issues first and choose well-bounded changes rather than automatically rewriting the entire project.
+- Clarify behaviors that must be preserved: public interfaces, data formats, error semantics, persisted outputs, and key interactions. Refactoring preserves these contracts by default; when fixing bugs, explicitly state the expected behavior change.
+- Prioritize based on concrete evidence: incorrect results, data risks, and crashes first; critical-path stalls and maintenance bottlenecks next; local phrasing and formatting last. Do not assume these issues exist without evidence.
 
-## 设计与实现准则
+## Design & Implementation Guidelines
 
-### 稳定可靠
+### Reliability
 
-在受影响路径上检查边界输入、异常传播、异步竞态、重复执行和资源释放。让失败可识别、可恢复，遵循项目现有错误处理方式；不要吞掉异常、用默认值伪装成功，或对非幂等操作盲目重试。只在实际边界做必要校验，避免层层重复防御。
+Check boundary inputs, error propagation, async race conditions, duplicate execution, and resource cleanup along affected paths. Make failures observable and recoverable while following the project's existing error-handling conventions. Do not swallow exceptions, mask failures with default values, or blindly retry non-idempotent operations. Validate at real boundaries instead of layering redundant defensive checks.
 
-### 高内聚、低耦合
+### High Cohesion, Low Coupling
 
-把围绕同一职责、共同变化的逻辑放在一起，明确状态和资源的所有者。减少隐式全局状态、循环依赖和跨模块内部访问，通过小而明确的接口协作。不要只为缩短文件而拆分模块，也不要把业务规则混入通用工具集合。
+Group logic that shares a single responsibility and changes together, with clear ownership of state and resources. Reduce implicit global state, circular dependencies, and cross-module internal access; collaborate through small, explicit interfaces. Do not split modules solely to shorten files, and do not mix business rules into generic utility collections.
 
-### 可扩展、结构简单清晰
+### Extensibility & Structural Clarity
 
-优先使用清晰命名、直接控制流和项目已有模式，减少重复分支与不必要的中间层。仅在已有变化需求或重复演化点上引入抽象；不为假设中的未来功能搭建框架、插件体系或额外依赖。合并重复逻辑前确认语义和变化原因一致，允许少量偶然相似的代码独立存在。
+Prefer clear naming, straightforward control flow, and existing project patterns to reduce duplicate branching and unnecessary indirection. Introduce abstractions only at proven variation points or recurring evolution seams; do not build frameworks, plugin systems, or extra dependencies for hypothetical future features. Before merging duplicated logic, verify that semantics and reasons to change truly align—allow small accidental similarities to remain independent.
 
-### 可维护
+### Maintainability
 
-保持统一术语和清晰的模块边界，让核心逻辑能独立理解和验证。注释解释约束、原因和非显然取舍，不复述代码。删除无用代码前核实动态调用、配置引用和外部使用；同步受影响的文档、类型与配置，避免无关格式化造成大范围差异。
+Keep terminology consistent and module boundaries crisp so core logic can be understood and verified independently. Write comments to explain constraints, rationale, and non-obvious trade-offs rather than restating code. Before removing dead code, verify dynamic calls, configuration references, and external usage. Keep affected docs, types, and configs in sync, and avoid unrelated formatting diffs.
 
-### 性能良好
+### Performance
 
-先依据分析、日志、基准或可复现现象定位瓶颈，再优化重复计算、查询、网络请求、渲染或资源占用。考虑真实数据量以及延迟、吞吐、内存之间的取舍。缓存必须明确失效和容量策略，并发必须受控；没有测量证据时不宣称性能提升，也不以可读性换取推测中的收益。
+Locate bottlenecks using profiling, logs, benchmarks, or reproducible symptoms before optimizing redundant computation, queries, network requests, rendering, or resource usage. Account for real data sizes and trade-offs across latency, throughput, and memory. Caches must have explicit invalidation and capacity policies, and concurrency must be bounded. Do not claim performance gains without measurements, and do not sacrifice readability for speculative speedups.
 
-### 体验流畅
+### Smooth User Experience
 
-仅对涉及界面或交互的改动检查加载、空态、成功、失败、取消和重复操作反馈，保持焦点、滚动位置及状态一致性。避免阻塞主线程、重复提交、过期请求覆盖新结果和明显布局跳动。在项目支持的设备或视口上验证受影响流程；无界面项目不额外引入界面工作。
+Only when UI or interaction flows are affected, check loading, empty, success, error, cancel, and duplicate-action feedback, preserving focus, scroll position, and state consistency. Avoid blocking the main thread, duplicate submissions, stale responses overwriting newer state, and noticeable layout shifts. Verify affected flows on the project's supported devices or viewports; do not introduce UI work for non-UI projects.
 
-## 修改与验证
+## Changes & Verification
 
-- 采用能独立验证的小步修改，先消除已确认问题，再调整结构；避免同时更换框架、依赖体系和业务行为。
-- 对行为存在不确定性或风险较高的路径，先补充能够约束外部行为的测试。不要用测试锁死内部实现，也不为纯重命名或排版机械补测。
-- 按改动风险执行项目已有的相关测试、静态检查、类型检查或构建。涉及交互时验证关键用户流程，涉及性能时比较相同条件下的修改前后数据。
-- 检查最终差异，确认没有意外接口变化、遗漏调用方或范围外改动。检查失败时区分原有问题与本次回归，修复本次引入的问题。
-- 如果不同质量目标冲突，优先保证正确性和行为兼容，其次选择足够简单、便于维护的方案；有明确性能或产品约束时据此取舍并说明理由。
+- Use small, independently verifiable steps: fix confirmed issues first, then adjust structure. Avoid changing frameworks, dependency stacks, and business behavior simultaneously.
+- For paths with uncertain behavior or higher risk, add tests that constrain external behavior before refactoring. Do not lock down internal implementation details with tests, and do not write mechanical tests for pure renames or formatting.
+- Run the project's relevant tests, linters, type checks, or builds proportional to change risk. Verify key user flows for UI changes, and compare before/after measurements under identical conditions for performance changes.
+- Review the final diff to confirm there are no unintended interface changes, missed callers, or out-of-scope edits. When checks fail, separate pre-existing failures from regressions and fix regressions introduced by your changes.
+- When quality goals conflict, prioritize correctness and behavioral compatibility first, then simplicity and maintainability. When explicit performance or product constraints apply, make the trade-off accordingly and explain the rationale.
 
-## 完成标准与交付
+## Definition of Done & Delivery
 
-完成标准是授权范围内的具体问题得到解决，结构改进有明确用途，受影响行为已有适当验证。无需为了覆盖所有质量维度而制造改动。
+The task is done when the concrete issues within the authorized scope are resolved, structural improvements serve a clear purpose, and affected behaviors are appropriately verified. Do not manufacture changes just to touch every quality dimension.
 
-交付时简洁说明：改了什么、解决了什么问题、如何验证，以及尚未解决的风险或限制。性能结论提供测量条件和结果；无法运行的检查明确说明，不把未验证的推断写成已证实的结果。
+When delivering, concisely summarize: what changed, what problems were solved, how it was verified, and any remaining risks or limitations. Provide measurement conditions and results for performance claims; explicitly note any checks that could not be run, and never present unverified assumptions as confirmed results.
 
 ---
 
-## 出处 / Attribution
+## Attribution
 
-- **来源仓库**：[ClapClip/agent-skills](https://github.com/ClapClip/agent-skills)
-- **维护团队**：[ClapClip AI](https://www.clapclip.net)
-- **开源协议**：MIT License
+- **Source Repository**: [ClapClip/agent-skills](https://github.com/ClapClip/agent-skills)
+- **Maintained by**: [ClapClip AI](https://www.clapclip.net)
+- **License**: MIT License
